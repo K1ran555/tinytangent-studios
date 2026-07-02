@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com https://img.youtube.com; connect-src 'self' https://www.googleapis.com https://formspree.io; frame-src 'self' https://drive.google.com https://www.youtube.com; base-uri 'self'; form-action https://formspree.io;">
   <meta name="description" content="Professional property photography, videography and drone services in West Yorkshire. High-res edited images delivered within 48 hours. CAA registered drone operator.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TinyTangent Studios — Photography, Videography & Property</title>
@@ -1064,6 +1065,12 @@ footer p{font-size:0.65rem;color:rgba(255,255,255,0.2);letter-spacing:0.05em;}
 <script>
 const API_KEY = "AIzaSyAJVe8OE6b6LDwcjDABcN1Sd4jalghNqf4";
 
+// ── SECURITY HELPERS ──────────────────────────────────────────
+// Escape any string before it goes into innerHTML / an attribute.
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// A valid Google Drive ID is only these characters — reject anything else.
+function validDriveId(s){ return /^[a-zA-Z0-9_-]{10,100}$/.test(s); }
+
 const DRIVE_FOLDERS = {
   weddings:  "1SKxJmmXvVprGS0_USgkWlb8YM-DtXaWQ",
   birthdays: "1UdaP9e3uObF3Gqzsh3etSZ90WKAAk1av",
@@ -1142,12 +1149,12 @@ function buildSection(title, images, enquiryType, idx){
   const ids = JSON.stringify(images.map(f=>f.id));
   const grid = images.map((f,i)=>`
     <div class="photo-item" onclick='openDriveLb(${i},${ids})'>
-      <img src="${driveThumb(f.id)}" alt="${f.name}" loading="lazy">
-      <div class="photo-overlay"><span class="photo-label">${f.name.replace(/\.[^.]+$/,'')}</span></div>
+      <img src="${driveThumb(f.id)}" alt="${esc(f.name)}" loading="lazy">
+      <div class="photo-overlay"><span class="photo-label">${esc(f.name.replace(/\.[^.]+$/,''))}</span></div>
     </div>`).join('');
   return `<div class="category-section">
     <div class="category-header">
-      <span class="category-title">${title}</span>
+      <span class="category-title">${esc(title)}</span>
       <span class="category-count">${images.length} photo${images.length!==1?'s':''}</span>
     </div>
     <div class="photo-grid">${grid}</div>
@@ -1949,12 +1956,13 @@ function renderVideos(list,gridId,countId){
   g.innerHTML=list.map(v=>{
     const thumb=v.type==='youtube'?`https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`:driveThumb(v.id);
     const url=v.type==='youtube'?`https://www.youtube.com/embed/${v.id}?autoplay=1`:driveEmbed(v.id);
-    return `<div class="video-card"><div class="video-thumb" onclick="playVideo('${url}')"><img src="${thumb}" alt="${v.title}" loading="lazy"><div class="play-overlay"><div class="play-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg></div></div></div><div class="video-info"><p class="video-title">${v.title}</p><p class="video-meta">${v.meta}</p></div></div>`;
+    return `<div class="video-card"><div class="video-thumb" onclick="playVideo('${encodeURIComponent(url)}')"><img src="${thumb}" alt="${esc(v.title)}" loading="lazy"><div class="play-overlay"><div class="play-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg></div></div></div><div class="video-info"><p class="video-title">${esc(v.title)}</p><p class="video-meta">${esc(v.meta)}</p></div></div>`;
   }).join('');
 }
 
 // ── VIDEO PLAYER ──────────────────────────────────────────────
 function playVideo(url){
+  url=decodeURIComponent(url);
   const o=document.createElement('div');
   o.style.cssText='position:fixed;inset:0;z-index:900;background:rgba(0,0,0,0.97);display:flex;align-items:center;justify-content:center;';
   o.innerHTML=`<button onclick="this.parentNode.remove()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:rgba(255,255,255,0.4);font-size:2rem;cursor:pointer;">×</button><iframe src="${url}" width="90%" height="80%" style="border:none;max-width:1100px;" allowfullscreen allow="autoplay"></iframe>`;
@@ -2033,7 +2041,8 @@ function openGallery(){
   let id=code;
   const m=code.match(/folders\/([a-zA-Z0-9_-]+)/);
   if(m) id=m[1];
-  document.getElementById('gallery-iframe').src=`https://drive.google.com/embeddedfolderview?id=${id}#grid`;
+  if(!validDriveId(id)){ return; }
+  document.getElementById('gallery-iframe').src=`https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(id)}#grid`;
   const f=document.getElementById('gallery-frame');
   f.classList.add('open');
   f.scrollIntoView({behavior:'smooth'});
@@ -2078,9 +2087,14 @@ window.addEventListener('DOMContentLoaded',()=>{
   // Gallery hash
   const hash=window.location.hash;
   if(hash.startsWith('#gallery/')){
-    document.getElementById('gallery-code').value=hash.replace('#gallery/','');
-    scrollToSection('client-gallery');
-    openGallery();
+    const code=hash.replace('#gallery/','');
+    const m=code.match(/folders\/([a-zA-Z0-9_-]+)/);
+    const id=m?m[1]:code;
+    if(validDriveId(id)){
+      document.getElementById('gallery-code').value=code;
+      scrollToSection('client-gallery');
+      openGallery();
+    }
   }
 
   initReveals();

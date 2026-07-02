@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://formspree.io; base-uri 'self'; form-action https://formspree.io;">
   <meta name="description" content="Property photography packages for estate agents in West Yorkshire. Standard £95, Premium £150 (incl. drone), Full Service £250. 48-hour delivery. CAA registered.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TinyTangent Studios — Property Photography · West Yorkshire</title>
@@ -333,6 +334,8 @@ footer p { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; }
   Set heroImages to two Drive file IDs.
   ════════════════════════════════════════ -->
 <script>
+// ── SECURITY HELPER ──────────────────────────────────────────
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const HERO_IMAGES = [
   { id: "1jcx3ij7_4c2zXPOA8YkJ1Nr94Xj9acf3", label: "Kitchen / Open Plan Living" },
   { id: "19RXrqzRDxIR76g4oWIoIViakNN2XNaQ9", label: "Lounge Extension" },
@@ -818,7 +821,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (HERO_IMAGES.length >= 2) {
     grid.innerHTML = HERO_IMAGES.slice(0,2).map(img => `
       <div class="hero-img-cell">
-        <img src="${driveImg(img.id)}" alt="${img.label}" loading="eager">
+        <img src="${driveImg(img.id)}" alt="${esc(img.label)}" loading="eager">
       </div>`).join('');
   }
 
@@ -829,8 +832,8 @@ window.addEventListener('DOMContentLoaded', () => {
   } else {
     pg.innerHTML = PORTFOLIO.map((p, i) => `
       <div class="masonry-item" onclick="openLightbox(${i})">
-        <img src="${driveImg(p.id)}" alt="${p.label}" loading="lazy">
-        <div class="masonry-overlay"><span class="masonry-label">${p.label}</span></div>
+        <img src="${driveImg(p.id)}" alt="${esc(p.label)}" loading="lazy">
+        <div class="masonry-overlay"><span class="masonry-label">${esc(p.label)}</span></div>
       </div>`).join('');
   }
 

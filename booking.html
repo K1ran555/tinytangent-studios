@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://formspree.io; base-uri 'self'; form-action https://formspree.io;">
   <meta name="description" content="Book a property photography shoot with TinyTangent Studios. Choose your package, date and time. 50% deposit secures your booking.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book a Shoot — TinyTangent Studios</title>
@@ -206,6 +207,9 @@ h1 em{font-style:italic;color:var(--gold-light);}
 </div>
 
 <script>
+// ── SECURITY HELPER ──────────────────────────────────────────
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
 // ── BUSY DAYS (from Google Calendar) ─────────────────────────────
 // Format: "YYYY-MM-DD" = fully blocked, or {date, slots:[0,1,2,3]} for partial
 // Slots: 0=9am, 1=11am, 2=1pm, 3=3pm
@@ -379,13 +383,13 @@ function buildSummary() {
   const slot = SLOTS[selSlot];
   const box = document.getElementById('summary-box');
   box.innerHTML = `
-    <div class="summary-row"><span class="summary-label">Date</span><span class="summary-value"><em>${dateStr}</em></span></div>
-    <div class="summary-row"><span class="summary-label">Time</span><span class="summary-value">${slot.label} — ${slot.end} (2 hours)</span></div>
-    <div class="summary-row"><span class="summary-label">Name</span><span class="summary-value">${document.getElementById('f-name').value}</span></div>
-    <div class="summary-row"><span class="summary-label">Email</span><span class="summary-value">${document.getElementById('f-email').value}</span></div>
-    <div class="summary-row"><span class="summary-label">Package</span><span class="summary-value">${document.getElementById('f-package').value}</span></div>
-    <div class="summary-row"><span class="summary-label">Property</span><span class="summary-value">${document.getElementById('f-address').value}</span></div>
-    ${document.getElementById('f-notes').value ? `<div class="summary-row"><span class="summary-label">Notes</span><span class="summary-value">${document.getElementById('f-notes').value}</span></div>` : ''}
+    <div class="summary-row"><span class="summary-label">Date</span><span class="summary-value"><em>${esc(dateStr)}</em></span></div>
+    <div class="summary-row"><span class="summary-label">Time</span><span class="summary-value">${esc(slot.label)} — ${esc(slot.end)} (2 hours)</span></div>
+    <div class="summary-row"><span class="summary-label">Name</span><span class="summary-value">${esc(document.getElementById('f-name').value)}</span></div>
+    <div class="summary-row"><span class="summary-label">Email</span><span class="summary-value">${esc(document.getElementById('f-email').value)}</span></div>
+    <div class="summary-row"><span class="summary-label">Package</span><span class="summary-value">${esc(document.getElementById('f-package').value)}</span></div>
+    <div class="summary-row"><span class="summary-label">Property</span><span class="summary-value">${esc(document.getElementById('f-address').value)}</span></div>
+    ${document.getElementById('f-notes').value ? `<div class="summary-row"><span class="summary-label">Notes</span><span class="summary-value">${esc(document.getElementById('f-notes').value)}</span></div>` : ''}
   `;
 }
 
