@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com https://img.youtube.com; connect-src 'self' https://www.googleapis.com https://formspree.io; frame-src 'self' https://drive.google.com https://www.youtube.com; base-uri 'self'; form-action https://formspree.io;">
+  <meta name="description" content="Automotive photography in West Yorkshire. Dealer forecourt stock from £30 per car, private commissions from £150. Edited, listing-ready images delivered in 48 hours.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automotive Photography West Yorkshire — Dealer &amp; Private | TinyTangent Studios</title>
+<link rel="canonical" href="https://tinytangentstudios.co.uk/automotive.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+<nav id="main-nav">
+  <a href="index.html" class="logo">TinyTangent <em>Studios</em></a>
+  <ul id="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="property.html" class="nav-link">Property</a></li>
+    <li><a href="automotive.html" class="nav-link active">Automotive</a></li>
+    <li><a href="#" class="nav-book" onclick="openModal();closeNav();return false">Enquire</a></li>
+  </ul>
+  <button class="dark-toggle" id="dark-toggle" onclick="toggleDark()" aria-label="Toggle dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+  <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="page-panel active" id="page-automotive">
+
+  <section class="prop-hero">
+    <div class="prop-hero-left">
+      <div class="prop-hero-number">A</div>
+      <p class="prop-hero-tag">West Yorkshire · Automotive Photography</p>
+      <h1>Cars, shot<br><em>to sell.</em></h1>
+      <p class="prop-hero-desc">Forecourt stock, showroom detail and event coverage — edited to make a listing stop the scroll, and a collection worth framing.</p>
+      <div class="prop-hero-actions">
+        <button class="btn-primary" onclick="openModal()">Get Your Cars Shot</button>
+        <button class="btn-outline" onclick="scrollToSection('auto-portfolio')">View the Work</button>
+      </div>
+      <div class="prop-hero-stats">
+        <div class="prop-stat"><div class="prop-stat-num">£30</div><div class="prop-stat-label">Per Car</div></div>
+        <div class="prop-stat"><div class="prop-stat-num">48h</div><div class="prop-stat-label">Turnaround</div></div>
+        <div class="prop-stat"><div class="prop-stat-num">WY</div><div class="prop-stat-label">Based Locally</div></div>
+      </div>
+    </div>
+    <div class="prop-hero-right">
+      <div class="prop-img-grid">
+        <div class="prop-img-cell" style="grid-column:1/-1">
+          <img src="images/automotive/hero-rx7-1100.jpg" srcset="images/automotive/hero-rx7-700.jpg 700w, images/automotive/hero-rx7-1100.jpg 1100w, images/automotive/hero-rx7-1800.jpg 1800w" sizes="(max-width:900px) 100vw, 50vw" alt="Mazda RX-7" style="width:100%;height:100%;object-fit:cover;display:block" width="1100" height="733">
+        </div>
+      </div>
+      <div class="prop-badge"><div class="prop-badge-dot"></div><span>Available for bookings</span></div>
+    </div>
+  </section>
+
+  <section class="auto-gallery" id="auto-portfolio">
+    <div class="auto-grid">
+        <figure class="auto-item">
+          <span class="auto-idx">01</span>
+          <img src="images/automotive/01-300sl-1400.jpg" srcset="images/automotive/01-300sl-800.jpg 800w, images/automotive/01-300sl-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Mercedes-Benz 300SL" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">Mercedes-Benz 300SL</span><span class="auto-cap-l">Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">02</span>
+          <img src="images/automotive/02-cobra-1400.jpg" srcset="images/automotive/02-cobra-800.jpg 800w, images/automotive/02-cobra-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="AC Cobra" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">AC Cobra</span><span class="auto-cap-l">Interior — Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">03</span>
+          <img src="images/automotive/03-singer-1200.jpg" srcset="images/automotive/03-singer-700.jpg 700w, images/automotive/03-singer-1200.jpg 1200w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Singer 911" loading="lazy" width="1200" height="800">
+          <figcaption><span class="auto-cap-t">Singer 911</span><span class="auto-cap-l">Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">04</span>
+          <img src="images/automotive/04-jaguar-1200.jpg" srcset="images/automotive/04-jaguar-700.jpg 700w, images/automotive/04-jaguar-1200.jpg 1200w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Jaguar XJ" loading="lazy" width="1200" height="800">
+          <figcaption><span class="auto-cap-t">Jaguar XJ</span><span class="auto-cap-l">Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">05</span>
+          <img src="images/automotive/05-bugatti-1400.jpg" srcset="images/automotive/05-bugatti-800.jpg 800w, images/automotive/05-bugatti-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Bugatti Type 35" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">Bugatti Type 35</span><span class="auto-cap-l">Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">06</span>
+          <img src="images/automotive/06-bentley-1400.jpg" srcset="images/automotive/06-bentley-800.jpg 800w, images/automotive/06-bentley-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Bentley" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">Bentley</span><span class="auto-cap-l">Detail — Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">07</span>
+          <img src="images/automotive/07-bizzarrini-1200.jpg" srcset="images/automotive/07-bizzarrini-700.jpg 700w, images/automotive/07-bizzarrini-1200.jpg 1200w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Bizzarrini" loading="lazy" width="1200" height="800">
+          <figcaption><span class="auto-cap-t">Bizzarrini</span><span class="auto-cap-l">Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">08</span>
+          <img src="images/automotive/08-pagani-1400.jpg" srcset="images/automotive/08-pagani-800.jpg 800w, images/automotive/08-pagani-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Pagani Huayra" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">Pagani Huayra</span><span class="auto-cap-l">Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">09</span>
+          <img src="images/automotive/09-evo37-1400.jpg" srcset="images/automotive/09-evo37-800.jpg 800w, images/automotive/09-evo37-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Kimera EVO37" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">Kimera EVO37</span><span class="auto-cap-l">Goodwood</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">10</span>
+          <img src="images/automotive/10-lambo-1400.jpg" srcset="images/automotive/10-lambo-800.jpg 800w, images/automotive/10-lambo-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Lamborghini Murciélago" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">Lamborghini Murciélago</span><span class="auto-cap-l">Showroom</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">11</span>
+          <img src="images/automotive/11-isf-1400.jpg" srcset="images/automotive/11-isf-800.jpg 800w, images/automotive/11-isf-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Lexus IS-F" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">Lexus IS-F</span><span class="auto-cap-l">Forecourt</span></figcaption>
+        </figure>
+        <figure class="auto-item">
+          <span class="auto-idx">12</span>
+          <img src="images/automotive/12-ferrari-1400.jpg" srcset="images/automotive/12-ferrari-800.jpg 800w, images/automotive/12-ferrari-1400.jpg 1400w" sizes="(max-width:560px) 100vw, (max-width:900px) 50vw, 33vw" alt="Ferrari 360 Spider" loading="lazy" width="1400" height="933">
+          <figcaption><span class="auto-cap-t">Ferrari 360 Spider</span><span class="auto-cap-l">Showroom</span></figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <section class="packages-section" id="auto-packages">
+    <div class="packages-inner">
+      <p class="eyebrow reveal">Pricing</p>
+      <h2 class="display reveal">Dealer &amp; trade <em>rates</em></h2>
+      <div class="packages-grid reveal">
+        <div class="package-card">
+          <p class="pkg-name">Per Car</p>
+          <p class="pkg-price">Listing set · £30</p>
+          <ul class="pkg-features"><li>~15–20 edited images per vehicle</li><li>Exterior, interior &amp; key details</li><li>Priced for regular stock</li><li>48-hour delivery</li></ul>
+        </div>
+        <div class="package-card featured">
+          <p class="pkg-name">Half Day</p>
+          <p class="pkg-price">Up to ~8 cars · £220</p>
+          <ul class="pkg-features"><li>Full listing set per car</li><li>Shot on your forecourt</li><li>Cheaper per car than one-offs</li><li>48-hour delivery</li></ul>
+        </div>
+        <div class="package-card">
+          <p class="pkg-name">Full Day</p>
+          <p class="pkg-price">Up to ~15 cars · £375</p>
+          <ul class="pkg-features"><li>Full listing set per car</li><li>Best value for larger stock</li><li>Walkaround video +£25/car</li><li>48-hour delivery</li></ul>
+        </div>
+      </div>
+      <p class="eyebrow reveal" style="margin-top:4rem">Private &amp; enthusiast</p>
+      <h2 class="display reveal">Your own <em>car</em></h2>
+      <div class="packages-grid reveal">
+        <div class="package-card">
+          <p class="pkg-name">Essentials</p>
+          <p class="pkg-price">£150</p>
+          <ul class="pkg-features"><li>Edited exterior &amp; interior gallery</li><li>Colour-graded, ready for sale or socials</li><li>48-hour delivery</li></ul>
+        </div>
+        <div class="package-card">
+          <p class="pkg-name">Feature</p>
+          <p class="pkg-price">£250</p>
+          <ul class="pkg-features"><li>Everything in Essentials</li><li>Detail macros — badges, wheels, stitching</li><li>One standout hero frame</li></ul>
+        </div>
+        <div class="package-card featured">
+          <p class="pkg-name">Showcase</p>
+          <p class="pkg-price">£350</p>
+          <ul class="pkg-features"><li>The full Feature set</li><li>Short reel / walkaround video</li><li>For a private sale or collection piece</li></ul>
+        </div>
+      </div>
+      <p class="reveal" style="margin-top:2.5rem;font-size:0.9rem;color:var(--muted);line-height:1.7">West Yorkshire covered at no extra charge. Outside the area, any travel supplement is agreed in writing before booking. Every shoot includes full editing.</p>
+    </div>
+  </section>
+
+  <section class="coverage-section">
+    <div class="coverage-inner">
+      <p class="eyebrow reveal">Get in touch</p>
+      <h2 class="display reveal">Make your stock the<br><em>reason they click.</em></h2>
+      <div class="reveal" style="margin-top:2rem">
+        <button class="btn-primary" onclick="openModal()">Enquire Now</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-automotive -->
+
+<footer>
+  <span class="footer-logo">TinyTangent <em>Studios</em></span>
+  <div class="footer-socials">
+    <a class="footer-social" href="https://www.instagram.com/tinytangentstudios" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="footer-social" href="https://www.tiktok.com/@tinytangentstudios" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+    </a>
+    <a class="footer-social" href="https://youtube.com/@tinytangent" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </div>
+  <div class="footer-links">
+    <a href="links.html">All Links</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms & Conditions</a>
+  </div>
+  <p>© 2026 TinyTangent Studios · West Yorkshire</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLb(event)">
+  <button class="lb-close" onclick="closeLb()">×</button>
+  <button class="lb-nav lb-prev" onclick="lbNav(-1)">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav lb-next" onclick="lbNav(1)">›</button>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="enquiry-modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <p class="modal-type" id="modal-type"></p>
+    <h3>Let's work together</h3>
+    <form name="general-enquiry" method="POST" onsubmit="handleModalSubmit(event)">
+      <input type="hidden" name="form-name" value="general-enquiry" />
+      <input type="hidden" name="enquiry-type" id="modal-enquiry-type" value="" />
+      <p style="display:none;"><input name="bot-field" /></p>
+      <div class="form-field" style="margin-bottom:1rem;"><label>Name *</label><input type="text" name="name" placeholder="Your name" required /></div>
+      <div class="form-field" style="margin-bottom:1rem;"><label>Email *</label><input type="email" name="email" placeholder="your@email.com" required /></div>
+      <div class="form-field" style="margin-bottom:1rem;"><label>Message</label><textarea name="message" placeholder="A few details about your project…" style="min-height:70px;"></textarea></div>
+      <div class="form-field" style="margin-bottom:1.5rem;">
+        <label class="consent-row"><input type="checkbox" name="consent" required />I agree to the <a href="terms.html" target="_blank">Terms</a> and <a href="privacy.html" target="_blank">Privacy Policy</a></label>
+      </div>
+      <button type="submit" class="modal-submit" id="modal-submit-btn">Send Enquiry</button>
+    </form>
+  </div>
+</div>
+
+<!-- HIDDEN NETLIFY FORMS -->
+<form name="shoot-booking" netlify hidden>
+  <input type="text" name="name" /><input type="email" name="email" />
+  <input type="text" name="phone" /><input type="text" name="package" />
+  <input type="text" name="address" /><input type="text" name="date" />
+  <input type="text" name="time" /><textarea name="notes"></textarea>
+  <input type="text" name="bot-field" />
+</form>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
