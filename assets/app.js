@@ -186,9 +186,9 @@ window.addEventListener('DOMContentLoaded',()=>{
   // Hero images
   const top=document.getElementById('hero-img-top');
   const bot=document.getElementById('hero-img-bottom');
-  if(HERO_IMAGES.length>=2){
-    top.innerHTML=`<img src="${driveImg(HERO_IMAGES[0].id)}" alt="${HERO_IMAGES[0].label}" loading="eager">`;
-    bot.innerHTML=`<img src="${driveImg(HERO_IMAGES[1].id)}" alt="${HERO_IMAGES[1].label}" loading="eager">`;
+  if(top&&bot&&HERO_IMAGES.length>=2){
+    top.innerHTML=`<img src="${driveImg(HERO_IMAGES[0].id)}" alt="${esc(HERO_IMAGES[0].label)}" loading="eager">`;
+    bot.innerHTML=`<img src="${driveImg(HERO_IMAGES[1].id)}" alt="${esc(HERO_IMAGES[1].label)}" loading="eager">`;
   }
 
   // Property hero
